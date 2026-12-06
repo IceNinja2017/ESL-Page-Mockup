@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCore — Portal Dashboard</title>
+  <link rel="stylesheet" href="../styles/dashboard.style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">C</span>
+          <span>CampusCore</span>
+        </a>
+        <span class="role-pill" id="dashRoleBadge">Student</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <button type="button" class="side-link active" data-dash-tab="overview">Overview</button>
+        <button type="button" class="side-link" data-dash-tab="enrollment">Student Enrollment</button>
+        <button type="button" class="side-link" data-dash-tab="teachers">Teacher Management</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-meta">
+          <strong id="dashUserName">User</strong>
+          <span id="dashUserEmail">user@school.edu</span>
+        </div>
+        <a href="../index.html" class="btn btn-outline btn-block" id="logoutLink">Log out</a>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h1 id="dashHeading">Dashboard Overview</h1>
+          <p id="dashSubheading">Academic Year 2026–2027 · Semester 1</p>
+        </div>
+        <span class="status-dot">Mockup Session Active</span>
+      </header>
+
+      <!-- Tab: Overview -->
+      <section class="dash-panel" id="panel-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Enrolled Students</span>
+            <strong class="kpi-num">1,480</strong>
+            <span class="kpi-trend positive">+64 this week</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Teachers</span>
+            <strong class="kpi-num">86</strong>
+            <span class="kpi-trend">100% assigned</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Applications</span>
+            <strong class="kpi-num">23</strong>
+            <span class="kpi-trend warn">Needs review</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Open Sections</span>
+            <strong class="kpi-num">42</strong>
+            <span class="kpi-trend">Grades 7–12</span>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">
+            <h2>Recent Enrollment Activity</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Grade & Section</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2026-1041</td>
+                  <td>Andrea Reyes</td>
+                  <td>Grade 10 — STEM A</td>
+                  <td><span class="pill pill-green">Enrolled</span></td>
+                </tr>
+                <tr>
+                  <td>2026-1042</td>
+                  <td>Marco Villanueva</td>
+                  <td>Grade 9 — Rizal</td>
+                  <td><span class="pill pill-amber">Pending Docs</span></td>
+                </tr>
+                <tr>
+                  <td>2026-1043</td>
+                  <td>Sofia Mendoza</td>
+                  <td>Grade 11 — ABM B</td>
+                  <td><span class="pill pill-green">Enrolled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Enrollment -->
+      <section class="dash-panel" id="panel-enrollment" hidden>
+        <div class="table-card">
+          <div class="table-head">
+            <h2>Student Enrollment Roster</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Program / Track</th>
+                  <th>Adviser</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2026-1041</td>
+                  <td>Andrea Reyes</td>
+                  <td>STEM</td>
+                  <td>Mr. Daniel Cruz</td>
+                  <td><span class="pill pill-green">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td>2026-1042</td>
+                  <td>Marco Villanueva</td>
+                  <td>Junior High</td>
+                  <td>Ms. Clarissa Tan</td>
+                  <td><span class="pill pill-amber">For Verification</span></td>
+                </tr>
+                <tr>
+                  <td>2026-1044</td>
+                  <td>Liam Navarro</td>
+                  <td>HUMSS</td>
+                  <td>Mrs. Elena Gomez</td>
+                  <td><span class="pill pill-green">Confirmed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Teachers -->
+      <section class="dash-panel" id="panel-teachers" hidden>
+        <div class="table-card">
+          <div class="table-head">
+            <h2>Faculty & Teaching Assignments</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faculty ID</th>
+                  <th>Teacher Name</th>
+                  <th>Department</th>
+                  <th>Advisory Class</th>
+                  <th>Weekly Load</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>FAC-204</td>
+                  <td>Mr. Daniel Cruz</td>
+                  <td>Mathematics</td>
+                  <td>Grade 10 — STEM A</td>
+                  <td>21 hrs</td>
+                </tr>
+                <tr>
+                  <td>FAC-209</td>
+                  <td>Ms. Clarissa Tan</td>
+                  <td>Science</td>
+                  <td>Grade 9 — Rizal</td>
+                  <td>18 hrs</td>
+                </tr>
+                <tr>
+                  <td>FAC-215</td>
+                  <td>Mrs. Elena Gomez</td>
+                  <td>English & Literature</td>
+                  <td>Grade 11 — HUMSS A</td>
+                  <td>20 hrs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../scripts/dashboard.script.js"></script>
+</body>
+</html>

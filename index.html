@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCore — Student Enrollment & Teacher Management</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">C</span>
+        <span>CampusCore</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Modules</a>
+        <a href="#enrollment">Enrollment</a>
+        <a href="#faculty">Teachers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" data-open-auth="login">Log in</button>
+        <button type="button" class="btn btn-primary" data-open-auth="register">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Academic Year 2026–2027</span>
+          <h1>Student enrollment and teacher management in one portal.</h1>
+          <p class="lead">
+            Streamline admissions, class sections, teacher schedules, and student records without scattered spreadsheets.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" data-open-auth="register">
+              Register account
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" data-open-auth="login">
+              Portal log in
+            </button>
+          </div>
+          <p class="microcopy">Supports Students, Teachers, and Registrar staff</p>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="window-bar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-body">
+            <div class="stat-row">
+              <div class="stat-box">
+                <span class="stat-label">Enrolled Students</span>
+                <strong class="stat-value">1,480</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Active Teachers</span>
+                <strong class="stat-value">86</strong>
+              </div>
+            </div>
+            <div class="task-list">
+              <div class="task-item done"><span>✓</span> Grade 10 Section A roster verified</div>
+              <div class="task-item done"><span>✓</span> Math & Science teaching loads assigned</div>
+              <div class="task-item active"><span>●</span> Transfer student documents review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <h2>Core school management tools</h2>
+        <p class="section-sub">Designed to keep admissions, classrooms, and faculty administration organized.</p>
+
+        <div class="feature-grid">
+          <article id="enrollment" class="feature-card">
+            <div class="icon-box">🎓</div>
+            <h3>Student Enrollment</h3>
+            <p>Handle new applications, re-enrollment, document checklists, and section assignments in one place.</p>
+          </article>
+          <article id="faculty" class="feature-card">
+            <div class="icon-box">👩‍🏫</div>
+            <h3>Teacher Management</h3>
+            <p>Manage faculty profiles, advisory classes, subject assignments, and weekly teaching schedules.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">📋</div>
+            <h3>Records & Attendance</h3>
+            <p>Keep student directories, grade entries, and attendance summaries clear and up to date.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 CampusCore School Management System</span>
+      <div class="footer-links">
+        <a href="#enrollment">Enrollment</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#">Registrar Help</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" id="loginTab" role="tab" aria-selected="true">
+          Log in
+        </button>
+        <button type="button" class="tab" id="registerTab" role="tab" aria-selected="false">
+          Register
+        </button>
+      </div>
+
+      <h2 id="modalTitle">Welcome back</h2>
+      <p class="modal-sub" id="modalSubtitle">Sign in to access your school portal.</p>
+
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="userRole">Role</label>
+          <select id="userRole" name="role">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Registrar / Admin">Registrar / Admin</option>
+          </select>
+        </div>
+
+        <div class="field" id="nameField" hidden>
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="Maria Santos" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="authEmail">School or personal email</label>
+          <input id="authEmail" type="email" placeholder="name@school.edu" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" placeholder="At least 6 characters" required />
+        </div>
+
+        <p class="form-error" id="authError" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="submitAuthBtn">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <div class="toast-body">
+      <strong id="toastTitle">Account created</strong>
+      <p id="toastMessage">You can now sign in with your credentials.</p>
+    </div>
+  </div>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>
